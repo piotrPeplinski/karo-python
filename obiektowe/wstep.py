@@ -15,11 +15,27 @@ car2 = {
 #dunder = double underscore / magic methods, wywoluja sie same w okreslonych sytuacjach
 #self = instancja (obiekt)
 
+#dunder metoda:
+# - metoda instancji
+# - posiada predefiniowana nazwe oraz argumenty
+# - wywoluje sie ,,sama" - nie wywolujemy ich po nazwie, tylko wywoluje sie samoistnie podczas konkretnych operacji
+# - narzuca co (typ) musi byc zwrocone
 
 class Car:
+    
     cars = []
 
-    def __init__(self, marka, wydanie, mileage): #konstruktor
+    def __init__(self, marka: str, wydanie: str, mileage: float | int) -> Car: #konstruktor
+        """Represantation of a car
+           
+        Args:
+            marka (str): brand of a car
+            wydanie (str): model of a car
+            mileage (float | int): how many miles the car has driven
+
+        Returns:
+            Car: car object
+        """
         print('Uruchumiono __init__')
         self.brand = marka
         #self.nazwa_atrybutu = wartosc
@@ -28,10 +44,12 @@ class Car:
         self.check_and_update_state()
         Car.cars.append(self)
 
-    def print_info(self):
-        print(f"""Brand: {self.brand}\nModel: {self.model}\nState: {'New' if self.is_new else 'Used'}\n Mileage: {self.__mileage}""")
+    def drive(self, trip_distance: int|float)->None:
+        """drive a car, update mileage
 
-    def drive(self, trip_distance):
+        Args:
+            trip_distance (int | float): how long is the drive
+        """
         self.__mileage += trip_distance
         self.check_and_update_state()
 
@@ -41,10 +59,31 @@ class Car:
         else:
             self.is_new = True
 
+    def __getitem__(self, key): #klucz to liczba/string
+        """umozliwia nam indeksowanie obiektu
+
+        Args:
+            key (int | string): klucz do indeksowania
+
+        Returns:
+            Car: car object 
+        """
+        return Car.cars[key]
+
+    def __len__(self): #musi zwracac int
+        """Umozliwia sprawdzanie dlugosci obiketu - funckja len
+
+        Returns:
+            int: length
+        """
+        return len(Car.cars)
+
+    def __str__(self):
+        return f"""Brand: {self.brand}\nModel: {self.model}\nState: {'New' if self.is_new else 'Used'}\nMileage: {self.__mileage}"""
+
 car3 = Car('Toyota', 'Corolla', 10000)
 car4 = Car('Audi', 'A4', 3000)
+car4 = Car('Audi', 'A6', 52000)
 
-car4.mileage = 10000
-
-print(vars(car4))
-
+print(car4[1])
+print(len(car3))
