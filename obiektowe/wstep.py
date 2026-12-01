@@ -21,6 +21,12 @@ car2 = {
 # - wywoluje sie ,,sama" - nie wywolujemy ich po nazwie, tylko wywoluje sie samoistnie podczas konkretnych operacji
 # - narzuca co (typ) musi byc zwrocone
 
+# kwota, waluta kwoty, na jaka walute
+
+#metoda statyczna
+# - nie korzysta z atrybutow/metod instancji ani klasy
+# jest w klasie ze wzgledu na zwiazek logiczny, ale dzialaby tak samo poza klasa
+
 class Car:
     
     cars = []
@@ -81,9 +87,16 @@ class Car:
     def __str__(self):
         return f"""Brand: {self.brand}\nModel: {self.model}\nState: {'New' if self.is_new else 'Used'}\nMileage: {self.__mileage}"""
 
+    @staticmethod
+    def convert_speed(speed_in_kmh):
+        return round(speed_in_kmh / 3.6, 0)
+
+
 car3 = Car('Toyota', 'Corolla', 10000)
 car4 = Car('Audi', 'A4', 3000)
-car4 = Car('Audi', 'A6', 52000)
+car5 = Car('Audi', 'A6', 52000)
 
 print(car4[1])
 print(len(car3))
+
+print(Car.convert_speed(100))
