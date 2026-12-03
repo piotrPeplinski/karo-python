@@ -91,12 +91,24 @@ class Car:
     def convert_speed(speed_in_kmh):
         return round(speed_in_kmh / 3.6, 0)
 
+    @classmethod
+    def create_from_string(cls, args:str):
+        brand, model, mileage = args.split(',')
+        return cls(brand,model,float(mileage))
+
+    @classmethod
+    def delete_old_cars(cls):
+        for car in cls.cars:
+            if car.__mileage > 50000:
+                cls.cars.remove(car)
 
 car3 = Car('Toyota', 'Corolla', 10000)
 car4 = Car('Audi', 'A4', 3000)
 car5 = Car('Audi', 'A6', 52000)
+args = 'VW,Golf,4000'
+car6 = Car.create_from_string(args)
 
-print(car4[1])
-print(len(car3))
-
-print(Car.convert_speed(100))
+print(Car.cars)
+Car.delete_old_cars()
+print(Car.cars)
+print(car5)
