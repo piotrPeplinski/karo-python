@@ -108,7 +108,11 @@ car5 = Car('Audi', 'A6', 52000)
 args = 'VW,Golf,4000'
 car6 = Car.create_from_string(args)
 
-print(Car.cars)
-Car.delete_old_cars()
-print(Car.cars)
-print(car5)
+class Truck(Car):
+    pass
+
+#klasa potomna (Truck) dziedziczy wszystkie metody i atrybuty
+
+truck1 = Truck('Man','aveo', 30000)
+print(truck1)
+print(Truck.cars)
